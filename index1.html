@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HAPPY BIRTHDAY MY SELU ❤</title>
+  <style>
+    /* ---------- reset & base ---------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family: "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background: linear-gradient(135deg,#ffeef7 0%, #fff9f0 50%, #e8fdf5 100%); color:#222;}
+    a{color:inherit}
+
+    /* ---------- layout ---------- */
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;position:relative;overflow:hidden}
+    .card{width:100%;max-width:980px;background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.86));border-radius:18px;box-shadow:0 18px 50px rgba(20,20,60,0.12);padding:28px;text-align:center;position:relative;overflow:hidden}
+
+    /* ---------- header ---------- */
+    .title{font-size:36px;font-weight:800;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .title .heart{font-size:44px;color:#ff2d77;animation:beat 1200ms infinite}
+    @keyframes beat{0%{transform:scale(1)}25%{transform:scale(1.14)}50%{transform:scale(1)}75%{transform:scale(1.08)}100%{transform:scale(1)}}
+    .subtitle{color:#666;margin-top:6px;margin-bottom:16px}
+
+    /* ---------- CTA ---------- */
+    .cta{background:linear-gradient(135deg,#ff8ab7,#ff5390);color:#fff;padding:12px 26px;border-radius:14px;border:0;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(255,83,144,0.18);font-size:18px}
+    .cta:hover{transform:translateY(-4px)}
+
+    /* ---------- choices ---------- */
+    .choices{display:flex;gap:16px;justify-content:center;margin-top:22px;flex-wrap:wrap;opacity:0;transform:translateY(10px) scale(.98);transition:all .36s ease;pointer-events:none}
+    .choices.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+    .choice{width:300px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(30,30,60,0.06);cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .choice:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 22px 44px rgba(30,30,60,0.12)}
+    .choice img{width:100%;height:190px;object-fit:cover;display:block}
+    .choice .label{padding:12px 14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+    .choice .mini{font-weight:600;font-size:12px;color:#777}
+
+    /* ---------- panels ---------- */
+    .panel{margin-top:20px;text-align:left;display:none;animation:fadeIn .32s ease}
+    .panel.show{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+    .reason{background:linear-gradient(180deg,#fff,#fffafc);border-radius:12px;padding:10px;text-align:center;box-shadow:0 8px 18px rgba(30,30,60,0.06);border:1px solid rgba(240,240,248,0.9)}
+    .reason img{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+    .caption{font-weight:700;color:#333;font-size:14px;margin-bottom:6px}
+    .sub{font-size:12px;color:#666}
+
+    .apology-list{margin-top:12px;display:grid;gap:12px}
+    .apology{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,#fff8f8,#fffefc);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(30,30,60,0.03)}
+    .apology .icon{font-size:26px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:#ffdce8;border-radius:10px}
+    .apology .text{font-weight:700;color:#444}
+
+    .back{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:transparent;border:0;color:#666;cursor:pointer;font-weight:800}
+
+    .note{margin-top:16px;color:#555;font-size:13px;text-align:center}
+
+    /* ---------- love letter styles ---------- */
+    .letter-wrap{background:linear-gradient(180deg,#fff9fb,#fffaf6);padding:18px;border-radius:14px;box-shadow:0 10px 30px rgba(20,20,40,0.06);border:1px solid rgba(240,230,240,0.9)}
+    .letter-title{font-weight:900;margin-bottom:10px;color:#d12b70}
+    .letter-box{min-height:160px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff8f7);font-family: Georgia, "Times New Roman", serif;font-size:16px;color:#333;line-height:1.6;position:relative;overflow:auto}
+    .letter-controls{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn.secondary{background:#f0f0f4;color:#444}
+    .btn.primary{background:linear-gradient(90deg,#ff8ab7,#ff5390);color:#fff}
+
+    /* typewriter cursor */
+    .cursor{display:inline-block;width:10px;background:#d12b70;margin-left:6px;height:18px;vertical-align:middle;animation:blink 900ms steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    /* floating hearts */
+    .confetti{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+    .heart{position:absolute;font-size:18px;animation:fall 6s linear infinite;opacity:.9;transform-origin:center}
+    @keyframes fall{0%{transform:translateY(-20vh) rotate(0deg) scale(.9);opacity:0}10%{opacity:1}100%{transform:translateY(120vh) rotate(720deg) scale(1.2);opacity:0}}
+
+    /* responsive */
+    @media (max-width:560px){ .title{font-size:26px} .choice{width:100%} .letter-box{font-size:15px} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="pageTitle">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="title" id="pageTitle">
+          <span>HAPPY BIRTHDAY MY SELU</span>
+          <span class="heart" aria-hidden="true">❤</span>
+        </div>
+        <div class="subtitle">A tiny website gift made with all my heart 💌 — tap <strong>Explore</strong> to begin!</div>
+
+        <button class="cta" id="exploreBtn" title="Explore">Explore ✨</button>
+
+        <!-- choices -->
+        <div class="choices" id="choices">
+          <div class="choice" id="loveChoice" role="button" tabindex="0" aria-pressed="false">
+            <img src="https://picsum.photos/seed/love1/600/400" alt="10 reasons why I love you">
+            <div class="label"><div>10 reasons why I love you</div><div class="mini">💕 Click to see</div></div>
+          </div>
+
+          <div class="choice" id="apologyChoice" role="button" tabindex="0" aria-pressed="false">
+            <img src="https://picsum.photos/seed/apology/600/400" alt="Apologies">
+            <div class="label"><div>Apologies</div><div class="mini">🙏 Click to open</div></div>
+          </div>
+
+          <div class="choice" id="letterChoice" role="button" tabindex="0" aria-pressed="false">
+            <img src="https://picsum.photos/seed/letter/600/400" alt="Love Letter">
+            <div class="label"><div>Love Letter</div><div class="mini">💌 Read it slowly</div></div>
+          </div>
+        </div>
+
+        <!-- Love Reasons Panel -->
+        <div class="panel" id="lovePanel" aria-hidden="true">
+          <h3 style="margin-top:6px">Why I love you — 10 little reasons ❤️</h3>
+          <p style="color:#666;margin-top:6px">Each image is a tiny note — click a picture if you want to open the reason.</p>
+          <div class="grid" id="loveGrid"></div>
+          <button class="back" id="backFromLove">← Back</button>
+        </div>
+
+        <!-- Apology Panel -->
+        <div class="panel" id="apologyPanel" aria-hidden="true">
+          <h3 style="margin-top:6px">I'm sorry — 5 reasons I'm apologizing 💌</h3>
+          <p style="color:#666;margin-top:6px">I want to say these from the heart.</p>
+          <div class="apology-list" id="apologyList"></div>
+          <button class="back" id="backFromApology">← Back</button>
+        </div>
+
+        <!-- Love Letter Panel -->
+        <div class="panel" id="letterPanel" aria-hidden="true">
+          <h3 style="margin-top:6px">💌 A Love Letter for Selu</h3>
+
+          <div class="letter-wrap" style="margin-top:10px">
+            <div class="letter-title">Dear Selu,</div>
+            <div class="letter-box" id="letterBox" aria-live="polite" tabindex="0"></div>
+
+            <div class="letter-controls">
+              <button class="btn secondary" id="replayBtn">Replay</button>
+              <button class="btn primary" id="instantBtn">Show All</button>
+            </div>
+          </div>
+
+          <button class="back" id="backFromLetter">← Back</button>
+        </div>
+
+        <div class="note">Made with love — Mammu 💖</div>
+      </div>
+
+      <!-- floating area for hearts -->
+      <div class="confetti" id="confettiArea" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script>
+    /***************
+     Setup data
+    ***************/
+    const loveReasons = [
+      { title: "Your smile lights my day", img: "https://picsum.photos/seed/love01/400/300", sub: "That little grin of yours melts me." },
+      { title: "You understand me", img: "https://picsum.photos/seed/love02/400/300", sub: "Even when I can't explain, you get me." },
+      { title: "You make me laugh", img: "https://picsum.photos/seed/love03/400/300", sub: "Your silly jokes make every boring day bright." },
+      { title: "You support my dreams", img: "https://picsum.photos/seed/love04/400/300", sub: "You cheer me on and help me believe in myself." },
+      { title: "Your hugs feel like home", img: "https://picsum.photos/seed/love05/400/300", sub: "Warm, safe, and exactly where I belong." },
+      { title: "You’re kind to others", img: "https://picsum.photos/seed/love06/400/300", sub: "Your kindness inspires me every day." },
+      { title: "You're my best friend", img: "https://picsum.photos/seed/love07/400/300", sub: "We share everything — secrets, laughs, and dreams." },
+      { title: "You challenge me", img: "https://picsum.photos/seed/love08/400/300", sub: "You push me to be better while holding my hand." },
+      { title: "You have a big heart", img: "https://picsum.photos/seed/love09/400/300", sub: "Your compassion makes you beautiful inside out." },
+      { title: "You choose me, every day", img: "https://picsum.photos/seed/love10/400/300", sub: "Your choice means everything to me — thank you." }
+    ];
+
+    const apologies = [
+      { reason: "I didn't listen enough", detail: "Sometimes I was distracted — you deserved my full attention." },
+      { reason: "I reacted too quickly", detail: "I let emotions take over; I should have been calmer." },
+      { reason: "I didn't say 'I love you' enough", detail: "I took you for granted sometimes — I'm sorry." },
+      { reason: "I haven't been present", detail: "I promise to be more in the moment with you." },
+      { reason: "I made you feel less important", detail: "That was never my intention — please forgive me." }
+    ];
+
+    // Long love letter split into paragraphs for typing
+    const letterParagraphs = [
+      `We first met back in 5th standard — two shy kids in the same classroom with big dreams and even bigger hearts. I remember watching you from across the room; your quiet smile felt warm even then. Those smallschool moments—lunch-time giggles, shared stationery, the stolen glances—were the seeds of a story I didn't yet understand but already loved.`,
+      `In 7th standard fate decided to sit us together. Side by side, desk mates turned partners in mischief. We whispered secret jokes, helped each other with homework, and found ways to make ordinary school days feel magical. Those afternoons built the foundation of trust and the little rituals we now call "ours": a shared look, a silly nickname, and the comfort of knowing someone has your back.`,
+      `Now, after four beautiful years together, we've grown so much—individually and as a pair. We've celebrated joys, weathered storms, learned lessons, forgiven quickly, and held on tighter. You are my home in windy nights and my loudest cheer in brightest mornings. You are my laughter and my calm, my partner for every small thing and every big dream. Thank you for being you, for choosing me, and for walking with me — today, tomorrow, and for all the years to come. Forever yours, Mammu ❤`
+    ];
+
+    /***************
+     Element refs & handlers
+    ***************/
+    const exploreBtn = document.getElementById('exploreBtn');
+    const choices = document.getElementById('choices');
+
+    const loveChoice = document.getElementById('loveChoice');
+    const apologyChoice = document.getElementById('apologyChoice');
+    const letterChoice = document.getElementById('letterChoice');
+
+    const lovePanel = document.getElementById('lovePanel');
+    const apologyPanel = document.getElementById('apologyPanel');
+    const letterPanel = document.getElementById('letterPanel');
+
+    const backFromLove = document.getElementById('backFromLove');
+    const backFromApology = document.getElementById('backFromApology');
+    const backFromLetter = document.getElementById('backFromLetter');
+
+    const loveGrid = document.getElementById('loveGrid');
+    const apologyList = document.getElementById('apologyList');
+
+    const letterBox = document.getElementById('letterBox');
+    const replayBtn = document.getElementById('replayBtn');
+    const instantBtn = document.getElementById('instantBtn');
+
+    const confettiArea = document.getElementById('confettiArea');
+
+    // show choices
+    exploreBtn.addEventListener('click', () => {
+      choices.classList.add('show');
+      choices.scrollIntoView({behavior:'smooth',block:'center'});
+      startHearts();
+    });
+
+    // keyboard accessibility
+    [loveChoice, apologyChoice, letterChoice].forEach(el => {
+      el.addEventListener('keydown', (e) => { if(e.key === 'Enter') el.click(); });
+    });
+
+    // open sections
+    loveChoice.addEventListener('click', () => { hideAllPanels(); populateLove(); lovePanel.classList.add('show'); lovePanel.scrollIntoView({behavior:'smooth',block:'center'}); showerSmallHearts(8); });
+    apologyChoice.addEventListener('click', () => { hideAllPanels(); populateApology(); apologyPanel.classList.add('show'); apologyPanel.scrollIntoView({behavior:'smooth',block:'center'}); showerSmallHearts(6); });
+    letterChoice.addEventListener('click', () => { hideAllPanels(); startTypingLetter(); letterPanel.classList.add('show'); letterPanel.scrollIntoView({behavior:'smooth',block:'center'}); showerSmallHearts(10); });
+
+    // back handlers
+    backFromLove.addEventListener('click', () => { lovePanel.classList.remove('show'); choices.classList.add('show'); });
+    backFromApology.addEventListener('click', () => { apologyPanel.classList.remove('show'); choices.classList.add('show'); });
+    backFromLetter.addEventListener('click', () => { letterPanel.classList.remove('show'); choices.classList.add('show'); stopTyping(); });
+
+    function hideAllPanels(){
+      lovePanel.classList.remove('show');
+      apologyPanel.classList.remove('show');
+      letterPanel.classList.remove('show');
+      choices.classList.remove('show');
+      stopTyping();
+    }
+
+    /***************
+     Populate reasons & apologies
+    ***************/
+    function populateLove(){
+      loveGrid.innerHTML = '';
+      loveReasons.forEach((r, idx) => {
+        const box = document.createElement('div');
+        box.className = 'reason';
+        box.innerHTML = `
+          <img src="${r.img}" alt="${r.title}" loading="lazy"/>
+          <div class="caption">${idx+1}. ${r.title}</div>
+          <div class="sub">${r.sub}</div>
+        `;
+        box.addEventListener('click', () => openBigModal(r, idx+1));
+        loveGrid.appendChild(box);
+      });
+    }
+
+    function populateApology(){
+      apologyList.innerHTML = '';
+      apologies.forEach((a, i) => {
+        const el = document.createElement('div');
+        el.className = 'apology';
+        el.innerHTML = `<div class="icon">💌</div><div class="text"><strong>${i+1}. ${a.reason}</strong><div style="font-weight:600;color:#666;margin-top:6px;font-size:13px">${a.detail}</div></div>`;
+        apologyList.appendChild(el);
+      });
+    }
+
+    /***************
+     modal for images
+    ***************/
+    function openBigModal(reason, number){
+      const overlay = document.createElement('div');
+      overlay.style.position='fixed'; overlay.style.inset=0; overlay.style.background='rgba(10,10,25,0.5)'; overlay.style.display='flex';
+      overlay.style.alignItems='center'; overlay.style.justifyContent='center'; overlay.style.zIndex=9999; overlay.addEventListener('click', closeOverlay);
+
+      const box = document.createElement('div');
+      box.style.width = 'min(800px,94%)'; box.style.borderRadius='14px'; box.style.overflow='hidden';
+      box.style.background = 'linear-gradient(180deg,#fff,#fffaf9)'; box.style.padding='14px'; box.style.boxShadow='0 28px 80px rgba(10,10,30,0.5)';
+      box.addEventListener('click', e => e.stopPropagation());
+
+      box.innerHTML = `<img src="${reason.img}" style="width:100%;height:380px;object-fit:cover;border-radius:8px;display:block"/><h3 style="margin-top:10px">${number}. ${reason.title} ❤</h3><p style="color:#555;margin-top:6px">${reason.sub}</p><div style="text-align:center;margin-top:12px"><button id="closeModalBtn" style="padding:8px 12px;border-radius:10px;border:0;background:#ff6fa3;color:#fff;font-weight:800;cursor:pointer">Close</button></div>`;
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeOverlay);
+
+      function closeOverlay(){ overlay.remove(); }
+      window.addEventListener('keydown', function esc(e){ if(e.key==='Escape'){ closeOverlay(); window.removeEventListener('keydown', esc); }});
+    }
+
+    /***************
+     Hearts & confetti
+    ***************/
+    function startHearts(){
+      for(let i=0;i<10;i++){
+        const h=document.createElement('div');
+        h.className='heart';
+        h.innerText = ['❤','💖','💘','💞','💝'][Math.floor(Math.random()*5)];
+        const size = 12 + Math.random()*30;
+        h.style.fontSize = size + 'px';
+        h.style.left = (Math.random()*95) + '%';
+        h.style.top = (-10 + Math.random()*25) + '%';
+        h.style.opacity = .6 + Math.random()*.5;
+        h.style.animationDuration = (6 + Math.random()*6) + 's';
+        confettiArea.appendChild(h);
+        setTimeout(()=>h.remove(),14000);
+      }
+    }
+    function showerSmallHearts(count){
+      for(let i=0;i<count;i++){
+        setTimeout(()=> {
+          const h=document.createElement('div');
+          h.className='heart';
+          h.innerText = ['❤','💖','💘','💞','💝'][Math.floor(Math.random()*5)];
+          h.style.left = (Math.random()*92) + '%';
+          h.style.top = (-12 + Math.random()*6) + '%';
+          h.style.fontSize = (14 + Math.random()*20) + 'px';
+          h.style.opacity = .9;
+          h.style.animationDuration = (4 + Math.random()*3) + 's';
+          confettiArea.appendChild(h);
+          setTimeout(()=>h.remove(),7500);
+        }, i*130);
+      }
+    }
+
+    /***************
+     Typewriter for love letter
+    ***************/
+    let typing = false;
+    let typeTimeouts = [];
+
+    function startTypingLetter(){
+      stopTyping();
+      letterBox.innerHTML = ''; // clear
+      typing = true;
+      // build combined typed content with paragraph breaks
+      let paraIndex = 0;
+
+      function typeParagraph(pText, pDone){
+        const container = document.createElement('div');
+        container.style.marginBottom = '12px';
+        letterBox.appendChild(container);
+
+        let i = 0;
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        container.appendChild(cursor);
+
+        function typeStep(){
+          if(!typing) return;
+          if(i < pText.length){
+            // insert next char before cursor
+            const ch = document.createTextNode(pText[i]);
+            container.insertBefore(ch, cursor);
+            i++;
+            const t = Math.max(12, 18 - (pText[i-1]===' ' ? 12 : 0)); // slight variation
+            const to = setTimeout(typeStep, t + Math.random()*20);
+            typeTimeouts.push(to);
+          } else {
+            cursor.remove();
+            pDone();
+          }
+        }
+        typeStep();
+      }
+
+      function nextPara(){
+        if(paraIndex >= letterParagraphs.length){
+          typing = false;
+          return;
+        }
+        const p = letterParagraphs[paraIndex];
+        typeParagraph(p, () => {
+          paraIndex++;
+          // small pause between paragraphs
+          const pause = setTimeout(nextPara, 600 + Math.random()*600);
+          typeTimeouts.push(pause);
+        });
+      }
+
+      // start
+      nextPara();
+    }
+
+    function stopTyping(){
+      typing = false;
+      typeTimeouts.forEach(t => clearTimeout(t));
+      typeTimeouts = [];
+    }
+
+    // replay & instant show
+    replayBtn.addEventListener('click', () => { startTypingLetter(); });
+    instantBtn.addEventListener('click', () => {
+      stopTyping();
+      // show full letter immediately
+      letterBox.innerHTML = '';
+      letterParagraphs.forEach(p => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '12px';
+        div.textContent = p;
+        letterBox.appendChild(div);
+      });
+    });
+
+    // small accessible keyboard hint: press 'e' to open explore
+    document.addEventListener('keydown', (e) => {
+      if(e.key.toLowerCase()==='e'){ exploreBtn.classList.add('pulse'); exploreBtn.click(); setTimeout(()=>exploreBtn.classList.remove('pulse'),600); }
+      if(e.key==='Escape'){ hideAllPanels(); choices.classList.remove('show'); }
+    });
+
+    // show a few hearts on load
+    document.addEventListener('DOMContentLoaded', () => { showerSmallHearts(6); });
+  </script>
+</body>
+</html>
